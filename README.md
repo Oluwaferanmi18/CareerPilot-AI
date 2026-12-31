@@ -4,6 +4,8 @@ A full-stack, candidate-side career workspace for organizing job applications, c
 
 **Portfolio project 02 · HR / Career Technology**
 
+**[Live demo](https://careerpilot-ai-oluwaferanmi18.onrender.com/)** — free hosting may take a moment to wake up.
+
 ## Features
 
 - Responsive dashboard, application pipeline, recent jobs and status filters.
