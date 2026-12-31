@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {analyze,knownSkills,stats,guidedCover,guidedInterview,demoJobs,sampleResume,sampleDescription} from '../src/career.js';
+test('accurate explicit overlap',()=>{let a=analyze('React, CSS, Python','React, HTML, Python');assert.equal(a.score,67);assert.deepEqual(a.missing,['HTML']);});
+test('avoid substring false matches',()=>{assert.deepEqual(knownSkills('javaScript and description'),['JavaScript']);assert.ok(knownSkills('C++ developer').includes('C++'))});
+test('unknown keywords are not zero-match claim',()=>assert.equal(analyze('Sample','unknown role requirements').score,null));
+test('sample has matched and missing keywords',()=>{const a=analyze(sampleResume,sampleDescription);assert.ok(a.matched.includes('React'));assert.ok(a.missing.includes('TypeScript'));assert.ok(a.score>0&&a.score<100)});
+test('cover draft includes place for truthful evidence',()=>{const s=guidedCover({resume:'React',description:'React, Docker',role:'Engineer',company:'Example'});assert.match(s,/Engineer/);assert.match(s,/React/);assert.match(s,/genuine/);assert.doesNotMatch(s,/Docker/)});
+test('interview questions adapt to requirements',()=>assert.match(guidedInterview({description:'React, Docker',role:'Engineer'}),/Docker/));
+test('pipeline summary',()=>assert.deepEqual(stats(demoJobs()),{total:4,active:3,interviews:1,offers:0}));
